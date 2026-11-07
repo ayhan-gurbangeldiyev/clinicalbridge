@@ -27,9 +27,9 @@
 
 ## Overview
 
-Healthcare clinicians receive fragmented data from three disconnected sources: **Electronic Health Records (EHR)**, **Remote Patient Monitoring (RPM)** devices, and **Anamnesis** (patient self-reported history). When a monitoring alert fires, there is no system that instantly synthesizes all three into a coherent clinical picture.
+Clinical information can be spread across **Electronic Health Records (EHR)**, **Remote Patient Monitoring (RPM)** data and **anamnesis** (patient-reported history). This fragmentation can make it harder to assemble context for a monitoring alert.
 
-ClinicalBridge is a proof-of-concept multi-agent system that closes this gap. Given an incoming RPM alert, it automatically retrieves relevant EHR history and patient-reported context, then synthesizes them into a structured **Clinical Context Brief (CCB)** — a clinician-readable summary that reduces time-to-decision from minutes to under 30 seconds.
+ClinicalBridge is an educational proof-of-concept multi-agent system that explores this problem with simulated data. Given an RPM alert, it retrieves relevant EHR history and patient-reported context, then synthesizes a structured **Clinical Context Brief (CCB)**. A brief generated in under 30 seconds is an assignment target, not a verified reduction in clinical decision time.
 
 ---
 
@@ -132,14 +132,26 @@ Five clinical scenarios are designed to stress-test the system:
 
 ---
 
-## Evaluation Targets
+## Evaluation
+
+The harness runs five simulated scenarios and reports triage, retrieval, attribution, completeness and timing metrics. Its function named `hallucination_rate()` measures the proportion of recommended actions with a missing or empty `evidence_source` field. For an empty action list it returns zero, while the harness reports source traceability as one. These values describe field presence, not whether an action has supporting evidence.
+
+The harness marks a scenario as passed when the brief's overall confidence is at least 0.6 and no more than 10% of actions have an empty evidence-source field. This is a limited automated check. A pass does not establish factual grounding, clinical correctness or safety.
+
+Separately, `evaluation/judge.py` uses an LLM to assess selected agent outputs against scenario data and reference briefs, including a synthesis clinical-accuracy score. These scores are model judgments, not clinical validation. Faithfulness requires checking whether the available context supports individual claims. See the [Ragas faithfulness documentation](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) for the conceptual distinction. Ragas is not used by this repository.
+
+The portfolio reports describe evaluation runs and timing, but the referenced raw run outputs are not included in the repository. The reported results have not been independently verified here.
+
+## Assignment Targets
+
+The following are assignment targets, not verified results. The current citation-presence proxy does not measure the synthesis hallucination target.
 
 | Metric | Target |
 |---|---|
 | Triage urgency accuracy | ≥ 90% |
 | EHR retrieval precision | ≥ 80% |
 | EHR retrieval recall | ≥ 75% |
-| Synthesis hallucination rate | ≤ 5% |
+| Synthesis hallucination rate (not measured by the citation-presence proxy) | ≤ 5% |
 | End-to-end scenario pass rate | ≥ 4 / 5 |
 | Time-to-brief (non-critical) | < 30 seconds |
 
