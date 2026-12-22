@@ -1,14 +1,8 @@
-<p align="center">
-  <img src="assets/langchain-logo.png" width="120" height="120" alt="LangChain" />
-</p>
-
 # ClinicalBridge
 
 **An LLM-Powered Multi-Agent System for Synthesizing Electronic Health Records, Remote Patient Monitoring, and Anamnesis Data**
 
-> COP-3442 Prompt Engineering — Capstone Project  
-> Bahçeşehir University, Artificial Intelligence Engineering  
-> Spring 2025–2026
+Team capstone project by three AI engineering students at Bahçeşehir University, 2026. Simulated patient data only.
 
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/GPT--4o-412991?style=flat&logo=openai&logoColor=white)
@@ -161,8 +155,8 @@ The following are assignment targets, not verified results. The current citation
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/ayhan-gurbangeldiyev/clinicalbridge-capstone.git
-cd clinicalbridge-capstone
+git clone https://github.com/ayhan-gurbangeldiyev/clinicalbridge.git
+cd clinicalbridge
 
 # 2. Install dependencies
 pip install -r requirements.txt
@@ -234,9 +228,9 @@ GitHub Actions runs them on Python 3.11 and 3.12 for every push and pull request
 
 ---
 
-## Team — Group 7
+## Team
 
-COP-3442 Prompt Engineering · Artificial Intelligence Engineering · Bahçeşehir University
+Capstone project for COP-3442 Prompt Engineering, Artificial Intelligence Engineering, Bahçeşehir University, Spring 2025–2026.
 
 | Member | GitHub | Department |
 |---|---|---|
