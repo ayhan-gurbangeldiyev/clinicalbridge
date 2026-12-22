@@ -1,8 +1,10 @@
 # ClinicalBridge
 
-**An LLM-Powered Multi-Agent System for Synthesizing Electronic Health Records, Remote Patient Monitoring, and Anamnesis Data**
+Four LangGraph agents turn a patient-monitoring alert into one brief that cites its evidence.
 
-Team capstone project by three AI engineering students at Bahçeşehir University, 2026. Simulated patient data only.
+**[See how it works](https://ayhan-gurbangeldiyev.github.io/clinicalbridge/)**: five sample cases, the architecture and how the prompts improved.
+
+Built by a team of three as a capstone project at Bahçeşehir University, 2026. Simulated patient data only.
 
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=flat&logo=python&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/GPT--4o-412991?style=flat&logo=openai&logoColor=white)
@@ -23,7 +25,7 @@ Team capstone project by three AI engineering students at Bahçeşehir Universit
 
 Clinical information can be spread across **Electronic Health Records (EHR)**, **Remote Patient Monitoring (RPM)** data and **anamnesis** (patient-reported history). This fragmentation can make it harder to assemble context for a monitoring alert.
 
-ClinicalBridge is an educational proof-of-concept multi-agent system that explores this problem with simulated data. Given an RPM alert, it retrieves relevant EHR history and patient-reported context, then synthesizes a structured **Clinical Context Brief (CCB)**. A brief generated in under 30 seconds is an assignment target, not a verified reduction in clinical decision time.
+ClinicalBridge is an educational proof-of-concept multi-agent system that explores this problem with simulated data. Given an RPM alert, it retrieves relevant EHR history and patient-reported context, then synthesizes a structured **Clinical Context Brief (CCB)**. The project aims to produce a brief in under 30 seconds. That is not a verified reduction in clinical decision time.
 
 ---
 
@@ -134,11 +136,11 @@ The harness marks a scenario as passed when the brief's overall confidence is at
 
 Separately, `evaluation/judge.py` uses an LLM to assess selected agent outputs against scenario data and reference briefs, including a synthesis clinical-accuracy score. These scores are model judgments, not clinical validation. Faithfulness requires checking whether the available context supports individual claims. See the [Ragas faithfulness documentation](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) for the conceptual distinction. Ragas is not used by this repository.
 
-The portfolio reports describe evaluation runs and timing, but the referenced raw run outputs are not included in the repository. The reported results have not been independently verified here.
+The portfolio reports describe evaluation runs and timing, but the referenced raw run outputs are not included in the repository. Treat the reported results as a small internal test, not independent verification.
 
-## Assignment Targets
+### Targets
 
-The following are assignment targets, not verified results. The current citation-presence proxy does not measure the synthesis hallucination target.
+These are the targets the project set, not verified results. The current citation-presence proxy does not measure the synthesis hallucination target.
 
 | Metric | Target |
 |---|---|
@@ -172,7 +174,7 @@ USE_AZURE=false
 OPENAI_API_KEY=sk-...
 ```
 
-**Option B — Azure OpenAI** (Azure for Students or enterprise):
+**Option B — Azure OpenAI** (your own Azure resource):
 ```env
 USE_AZURE=true
 AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
@@ -230,25 +232,8 @@ GitHub Actions runs them on Python 3.11 and 3.12 for every push and pull request
 
 ## Team
 
-Capstone project for COP-3442 Prompt Engineering, Artificial Intelligence Engineering, Bahçeşehir University, Spring 2025–2026.
-
-| Member | GitHub | Department |
-|---|---|---|
-| Ayhan Gurbangeldiyev | [@ayhan-gurbangeldiyev](https://github.com/ayhan-gurbangeldiyev) | AI Engineering |
-| Naz Tıkıloğlu | [@naztikiloglu](https://github.com/naztikiloglu) | AI Engineering |
-| Leyla Asya Kalecik | [@asyakal](https://github.com/asyakal) | AI Engineering |
-
----
-
-## Course Module Coverage
-
-| Module | Applied In |
+| Member | GitHub |
 |---|---|
-| M1: Intro to LLMs | Model selection rationale, baseline prompt experiments |
-| M2: Designing LLM Applications | Agent interface specs, architecture design |
-| M3: Prompt Content | System prompts, few-shot examples, output schemas |
-| M4: Conversational Agency | Anamnesis agent flow, synthesis reasoning chain |
-| M5: Testing LLM Applications | Evaluation harness + LLM-as-judge (agent-level metrics), 5-scenario suite, LangFuse traces with token usage & cost |
-| M6: Advanced LangChain | RAG pipeline, LangChain chains, structured output parsing |
-| M7: Autonomous Agents | LangChain tools (`vector_store_search`, `alert_classification`, `rpm_trend`, `parse_anamnesis`) + per-patient entity memory |
-| M8: Multi-Agent Systems | LangGraph StateGraph orchestration (parallel fan-out/fan-in), inter-agent communication, safety guardrails |
+| Ayhan Gurbangeldiyev | [@ayhan-gurbangeldiyev](https://github.com/ayhan-gurbangeldiyev) |
+| Naz Tıkıloğlu | [@naztikiloglu](https://github.com/naztikiloglu) |
+| Leyla Asya Kalecik | [@asyakal](https://github.com/asyakal) |
