@@ -203,7 +203,7 @@ PYTHONPATH=. python evaluation/judge.py
 PYTHONPATH=. jupyter nbconvert --to notebook --execute --inplace notebooks/03_demo_scenarios.ipynb
 ```
 
-> **Final prompt version: v4** (trend-aware triage). Prompt history v1→v4 with iteration log
+> **Final prompt version: v4** (trend-aware triage). Two agents began zero-shot. Later versions added chain-of-thought steps and few-shot examples. Prompt history v1→v4 with iteration log
 > and failure analyses (FA-001…005) is in `portfolio/`. The synthesis agent's per-call
 > reasoning is logged to LangFuse with token usage and cost.
 
